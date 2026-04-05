@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог материалов — Java & Kotlin Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/chapters-data.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="page-container">
+      <div class="page-header">
+        <h1 class="page-title">Каталог материалов</h1>
+        <p class="page-subtitle">65 глав по 21 теме — от Junior до Senior</p>
+      </div>
+
+      <div class="progress-overview" style="margin-bottom:32px">
+        <div class="progress-header">
+          <div>
+            <span class="progress-title">Прогресс</span>
+            <span class="progress-text" style="margin-left:12px">
+              <span id="stat-done">0</span> / <span id="stat-total">65</span> изучено
+            </span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-secondary btn-sm" id="btn-expand-all">Развернуть всё</button>
+            <button class="btn btn-secondary btn-sm" id="btn-collapse-all">Свернуть всё</button>
+          </div>
+        </div>
+        <div class="progress-bar" style="margin-top:12px">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:24px">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="materials-search" placeholder="Поиск по темам...">
+        </div>
+      </div>
+
+      <div class="accordion" id="materials-root">
+        <div class="loader"><div class="loader-spinner"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('btn-expand-all')?.addEventListener('click', () => {
+        document.querySelectorAll('.accordion-item').forEach(el => el.classList.add('open'));
+      });
+      document.getElementById('btn-collapse-all')?.addEventListener('click', () => {
+        document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+      });
+    });
+  </script>
+  <script src="js/materials.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java & Kotlin Roadmap — Граф знаний для разработчиков</title>
+  <meta name="description" content="Интерактивный roadmap для Java и Kotlin разработчиков. Матрица компетенций от Junior до Senior.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/chapters-data.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- header injected by app.js -->
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">Roadmap для Java<br>и Kotlin разработчиков</h1>
+      <p class="hero-subtitle">
+        Структурированный путь обучения на основе матрицы компетенций.
+        От Junior до Senior: изучай темы, отслеживай прогресс, исследуй граф знаний.
+      </p>
+      <div class="hero-actions">
+        <a href="graph.html" class="btn btn-primary btn-lg">🌐 Граф знаний</a>
+        <a href="materials.html" class="btn btn-secondary btn-lg">📚 Все материалы</a>
+      </div>
+
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-chapters">65</span>
+          <span class="stat-label">глав</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-categories">21</span>
+          <span class="stat-label">тема</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-connections">88</span>
+          <span class="stat-label">связей</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-done">0</span>
+          <span class="stat-label">изучено</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress bar -->
+    <div class="feature-section">
+      <div class="progress-overview" id="progress-section" style="display:none">
+        <div class="progress-header">
+          <span class="progress-title">Ваш прогресс</span>
+          <span class="progress-text" id="progress-text">0 / 65</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="home-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracks -->
+    <section class="feature-section">
+      <h2 class="section-title">Выберите трек</h2>
+      <div class="tracks-grid">
+        <div class="track-card java">
+          <h3 class="track-title">☕ Java</h3>
+          <p class="track-desc">
+            Полный путь backend Java разработчика: от основ языка и JVM до Spring,
+            микросервисной архитектуры и облачных технологий.
+          </p>
+          <div class="track-topics">
+            <span class="topic-tag">Java Core</span>
+            <span class="topic-tag">JVM</span>
+            <span class="topic-tag">Spring Boot</span>
+            <span class="topic-tag">ORM/Hibernate</span>
+            <span class="topic-tag">Базы данных</span>
+            <span class="topic-tag">Kafka</span>
+            <span class="topic-tag">Kubernetes</span>
+            <span class="topic-tag">System Design</span>
+          </div>
+          <a href="materials.html" class="btn btn-outline">Начать →</a>
+        </div>
+
+        <div class="track-card kotlin">
+          <h3 class="track-title">🎯 Kotlin</h3>
+          <p class="track-desc">
+            Современный бэкенд на Kotlin: синтаксис, корутины, DSL,
+            Spring с Kotlin, а также все темы Java-трека.
+          </p>
+          <div class="track-topics">
+            <span class="topic-tag">Kotlin Basics</span>
+            <span class="topic-tag">Корутины</span>
+            <span class="topic-tag">Kotlin DSL</span>
+            <span class="topic-tag">Spring + Kotlin</span>
+            <span class="topic-tag">Coroutines Flow</span>
+            <span class="topic-tag">Kotlin/JVM</span>
+          </div>
+          <a href="materials.html" class="btn btn-outline">Начать →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="feature-section">
+      <h2 class="section-title">Как устроен roadmap</h2>
+      <div class="feature-grid">
+        <a href="graph.html" class="feature-card">
+          <span class="feature-icon">🌐</span>
+          <h3 class="feature-title">Граф знаний</h3>
+          <p class="feature-desc">
+            Интерактивная визуализация всех тем и их взаимосвязей.
+            Понимай зависимости между темами, кликай по узлам чтобы перейти к главе.
+          </p>
+        </a>
+
+        <a href="materials.html" class="feature-card">
+          <span class="feature-icon">📚</span>
+          <h3 class="feature-title">Каталог материалов</h3>
+          <p class="feature-desc">
+            65 глав разбиты по 21 теме с уровнями от Junior до Senior.
+            Поиск, фильтрация и отметки о прочтении.
+          </p>
+        </a>
+
+        <div class="feature-card">
+          <span class="feature-icon">📈</span>
+          <h3 class="feature-title">Отслеживание прогресса</h3>
+          <p class="feature-desc">
+            Отмечай изученные темы — прогресс сохраняется в браузере.
+            На графе изученные узлы выделяются цветом.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3 class="feature-title">Матрица компетенций</h3>
+          <p class="feature-desc">
+            Контент основан на реальной матрице компетенций.
+            Каждая глава содержит обязательные и желательные навыки с ресурсами.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer injected by app.js -->
+
+  <script>
+    // Update progress on home page
+    (async function () {
+      const data      = await App.fetchChapters();
+      const chapters  = data.chapters;
+      const { done, total, percent } = App.getProgress(chapters);
+
+      document.getElementById('stat-done').textContent = done;
+
+      if (done > 0) {
+        const sec  = document.getElementById('progress-section');
+        const fill = document.getElementById('home-progress-fill');
+        const txt  = document.getElementById('progress-text');
+        if (sec)  sec.style.display  = '';
+        if (fill) fill.style.width   = percent + '%';
+        if (txt)  txt.textContent    = `${done} / ${total} (${percent}%)`;
+      }
+    })();
+  </script>
+</body>
+</html>

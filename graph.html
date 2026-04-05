@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Граф знаний — Java & Kotlin Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/chapters-data.js"></script>
+  <script src="data/graph-data.js"></script>
+  <style>
+    body { overflow: hidden; }
+    main { display: flex; flex-direction: column; height: calc(100vh - 60px); }
+  </style>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- header injected by app.js -->
+
+  <main>
+    <div class="graph-page">
+      <!-- Sidebar -->
+      <aside class="graph-sidebar">
+        <div>
+          <div class="graph-sidebar-title">Статистика</div>
+          <div class="graph-stats">
+            <div class="graph-stat-row">
+              <span class="graph-stat-label">Всего глав</span>
+              <span class="graph-stat-value" id="stat-total">—</span>
+            </div>
+            <div class="graph-stat-row">
+              <span class="graph-stat-label">Изучено</span>
+              <span class="graph-stat-value" id="stat-completed">—</span>
+            </div>
+            <div class="graph-stat-row">
+              <span class="graph-stat-label">Связей</span>
+              <span class="graph-stat-value" id="stat-links">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="graph-sidebar-title">Управление</div>
+          <div class="graph-controls">
+            <button id="btn-zoom-in"  class="btn btn-secondary btn-sm">+ Приближение</button>
+            <button id="btn-zoom-out" class="btn btn-secondary btn-sm">− Отдаление</button>
+            <button id="btn-reset"    class="btn btn-secondary btn-sm">⌂ Сбросить вид</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="graph-sidebar-title">Легенда</div>
+          <div class="graph-legend" id="graph-legend">
+            <!-- Injected by graph.js -->
+          </div>
+        </div>
+
+        <div>
+          <div class="graph-sidebar-title">Обозначения</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:.75rem;color:var(--text-secondary)">
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="var(--accent-blue)" opacity=".8"/></svg>
+              Изучено
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--accent-blue)" stroke-width="2"/></svg>
+              Не изучено
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Graph canvas area -->
+      <div class="graph-main" id="graph-main">
+        <canvas id="graph-canvas"></canvas>
+
+        <!-- Tooltip -->
+        <div class="graph-tooltip" id="graph-tooltip">
+          <div class="tooltip-title"></div>
+          <div class="tooltip-category"></div>
+          <div class="tooltip-status"></div>
+        </div>
+
+        <!-- Search overlay -->
+        <div class="graph-search-overlay">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="graph-search" placeholder="Поиск по графу...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- D3 must load before graph.js; both after app.js (defer) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+  <script src="js/graph.js" defer></script>
+</body>
+</html>
